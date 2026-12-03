@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dino Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a league paper you pass around, playful but set like a real broadsheet
+   IDEA an old front page: blackletter nameplate, ear boxes, ruled dateline, columns with hairline rules
+   PICTURE a halftone "photo" of the lead game's final score, plus engraved-style odds bars
+   COLOUR newsprint ground, black ink, faded grey rules; night is the same paper under a lamp
+   TYPE UnifrakturMaguntia nameplate, Playfair Display headlines, Libre Caslon Text body
+   LAYOUT three columns with rules on a laptop, two at 720px, one on a phone (nameplate, lead, photo, the rest) */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#1a1813);--ink:light-dark(#151411,#ebe4d2);--soft:light-dark(#4a463d,#b9b19e);--rule:light-dark(#151411,#cfc6b0);--hair:light-dark(#b7ae9b,#4f4a3e);--tint:light-dark(#e3dccb,#24211a);--dot:light-dark(#151411,#ebe4d2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+.paper{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,40px) max(16px,3vw) 40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;border-bottom:1px solid var(--hair);padding-bottom:10px}
+.ear{border:1px solid var(--rule);padding:6px 10px;font-size:13px;line-height:1.35;text-align:center;max-width:180px}
+.ear b{display:block;font-family:var(--head);font-size:15px}
+.ear.r{justify-self:end}
+h1{font-family:var(--mast);font-weight:400;font-size:clamp(40px,8.5vw,96px);line-height:1;margin:6px 0 0;text-align:center;letter-spacing:-.01em}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:10px;padding:6px 2px;font-size:14px;font-style:italic}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;border-top:3px double var(--rule);padding-top:8px;overflow-x:auto}
+.tabs .lbl{font-style:italic;font-size:14px;color:var(--soft);margin-right:4px}
+.tabs a{color:var(--ink);text-decoration:none;font-family:var(--head);font-weight:700;font-size:16px;border:1px solid var(--rule);padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+.tabs a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.edition[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:22px}
+.lead{grid-column:span 2;border-right:1px solid var(--hair);padding-right:28px}
+.side{grid-row:span 2}
+.col{border-right:1px solid var(--hair);padding-right:28px}
+.grid>section{padding-bottom:22px}
+.row2{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--rule);padding-top:18px;border-right:1px solid var(--hair);padding-right:28px}
+.row2>section:first-child{border-right:1px solid var(--hair);padding-right:28px}
+h2{font-family:var(--head);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;text-transform:uppercase}
+.lead h2{font-size:clamp(32px,4.6vw,50px)}
+h2.m{font-size:26px}
+h3{font-family:var(--head);font-weight:900;font-size:22px;line-height:1.1;margin:0 0 6px;text-transform:uppercase;letter-spacing:.01em;border-bottom:2px solid var(--rule);padding-bottom:6px}
+.deck{font-family:var(--deck);font-style:italic;font-size:19px;line-height:1.3;margin:0 0 12px;color:var(--soft);text-wrap:balance}
+.body{columns:2 16em;column-gap:28px;column-rule:1px solid var(--hair)}
+.body p{margin:0 0 .8em;text-align:justify;hyphens:auto}
+.body p:first-child::first-letter{float:left;font-family:var(--head);font-weight:900;font-size:3.4em;line-height:.85;padding:4px 8px 0 0}
+section>p{margin:0 0 .8em}
+.photo{margin:4px 0 16px;border:1px solid var(--rule);padding:8px;background:var(--bg)}
+.half{position:relative;background:radial-gradient(circle,var(--dot) 28%,transparent 31%) 0 0/7px 7px,var(--tint);padding:clamp(18px,3vw,30px) 16px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;min-height:190px}
+.half::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 35%,transparent) 50%,color-mix(in srgb,var(--bg) 82%,transparent))}
+.team{position:relative;text-align:center;background:var(--bg);border:2px solid var(--rule);padding:10px 8px}
+.team .n{font-family:var(--head);font-weight:900;font-size:clamp(30px,5vw,54px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.team .t{font-size:13px;margin-top:6px;line-height:1.25}
+.team.w{box-shadow:5px 5px 0 var(--rule)}
+.vs{position:relative;font-family:var(--head);font-style:italic;font-size:20px;background:var(--bg);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule)}
+figcaption{font-size:13px;font-style:italic;margin-top:6px;color:var(--soft)}
+.briefs{list-style:none;margin:0;padding:0}
+.briefs li{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--hair)}
+.briefs li:last-child{border:0}
+.briefs b{display:block;font-family:var(--head);font-weight:900;font-size:19px;line-height:1.15;margin-bottom:4px}
+.box{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:3px;padding:14px;margin:4px 4px 22px}
+.box p{font-size:15px;margin:0 0 10px}
+.bracket{display:grid;gap:6px;margin:8px 0 14px;font-size:14px}
+.bracket div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;border-bottom:1px dotted var(--hair);padding-bottom:5px}
+.bracket span:first-child{font-style:italic;color:var(--soft)}
+.odds{list-style:none;margin:0;padding:0;font-size:14px}
+.odds li{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:2px 8px;align-items:center;margin-bottom:8px}
+.odds .nm{line-height:1.2}
+.odds .pc{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.odds .bar{grid-column:1/-1;height:9px;border:1px solid var(--rule)}
+.odds .bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 4px)}
+.odds .by{grid-column:1/-1;font-size:13px;font-style:italic;color:var(--soft);margin-top:-2px}
+.key{font-size:13px;font-style:italic;color:var(--soft);margin:-4px 0 10px}
+.games{list-style:none;margin:0;padding:0}
+.games li{margin:0 0 16px}
+.games .h{font-family:var(--head);font-weight:900;font-size:18px;line-height:1.15;margin-bottom:4px}
+.games .why{font-size:15px;margin:0 0 6px}
+.split{display:flex;border:1px solid var(--rule);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.split span{padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.split .a{background:var(--ink);color:var(--bg)}
+.split .b{text-align:right;flex:1}
+.foot{border-top:3px double var(--rule);margin-top:8px;padding-top:10px;font-size:13px;font-style:italic;color:var(--soft);text-align:center}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lead,.row2{grid-column:1/-1;border-right:0;padding-right:0}.side{grid-row:auto;grid-column:1/-1}.side .box{columns:2 16em;column-gap:28px}.side .box>*{break-inside:avoid}}
+@media(max-width:600px){body{font-size:16px}.top{grid-template-columns:1fr 1fr}.top h1{grid-column:1/-1;grid-row:1}.ear{max-width:none}.grid,.row2{grid-template-columns:minmax(0,1fr)}.row2>section:first-child{border-right:0;padding-right:0;border-bottom:1px solid var(--rule);margin-bottom:18px}.half{grid-template-columns:minmax(0,1fr);justify-items:stretch}.vs{justify-self:center}.side .box{columns:auto}.body p{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.team.w{animation:press .7s ease-out both}@keyframes press{from{box-shadow:0 0 0 var(--rule);transform:translate(5px,5px)}to{box-shadow:5px 5px 0 var(--rule);transform:none}}}
+nav.site{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:0;background:var(--ink);padding:0 max(16px,3vw)}
+nav.site a{color:var(--bg);text-decoration:none;font-family:var(--head);font-weight:700;font-size:16px;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+nav.site a.on{border-bottom-color:var(--bg)}
+nav.site a:focus-visible{outline:2px solid var(--bg);outline-offset:-4px}
+.crest{display:grid;place-items:center;margin:6px auto 0;max-width:620px}
+.crest svg{width:100%;height:auto;display:block}
+.crest .rays{transform-origin:300px 190px}
+@media(prefers-reduced-motion:no-preference){.crest .rays{animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.hometitle{text-align:center;margin:4px 0 0}
+.hometitle h1{margin:0}
+.hometitle p{font-style:italic;color:var(--soft);margin:4px 0 0}
+.teaser{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 28px;margin-top:22px;border-top:3px double var(--rule);padding-top:18px}
+.teaser .main{border-right:1px solid var(--hair);padding-right:28px}
+.teaser a.read{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:8px 16px;background:var(--ink);color:var(--bg);text-decoration:none;font-family:var(--head);font-weight:700}
+.teaser a.read:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.stars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}
+.card{border:2px solid var(--rule);background:var(--bg);box-shadow:5px 5px 0 var(--rule)}
+.card .pic{position:relative;aspect-ratio:4/3;background:radial-gradient(circle,var(--dot) 26%,transparent 30%) 0 0/6px 6px,var(--tint);border-bottom:2px solid var(--rule);overflow:hidden}
+.card .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.card .rank{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--bg);font-family:var(--head);font-weight:900;font-size:15px;padding:2px 8px}
+.card .info{padding:10px 12px 12px}
+.card .nm{font-family:var(--head);font-weight:900;font-size:21px;line-height:1.1}
+.card .meta{font-size:13px;color:var(--soft);margin-top:2px}
+.card .pts{font-family:var(--head);font-weight:900;font-size:34px;line-height:1;margin-top:8px;white-space:nowrap}
+.card .pts small{font-size:14px;font-weight:700;margin-left:4px}
+.card .for{font-size:14px;font-style:italic;margin-top:4px}
+.section-h{font-family:var(--head);font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1.05;letter-spacing:-.02em;margin:30px 0 4px;text-transform:uppercase;border-top:3px double var(--rule);padding-top:14px}
+.archive{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.archive a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-family:var(--head);font-weight:700}
+.archive a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.note{font-size:13px;font-style:italic;color:var(--soft);margin-top:10px}
+@media(max-width:960px){.stars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.teaser{grid-template-columns:minmax(0,1fr)}.teaser .main{border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:14px}.stars{gap:14px}.card .nm{font-size:18px}.card .pts{font-size:28px}nav.site a{padding:12px 12px}}
+
+/* Dino Daily: a carved stone chronicle. Cinzel Decorative nameplate, Cinzel heads, IM Fell English body; limestone, moss and amber */
+:root{--bg:light-dark(#e2dccb,#1b1a15);--ink:light-dark(#25211a,#e8dfca);--soft:light-dark(#5b5345,#b3a991);--rule:light-dark(#25211a,#cfc3a6);--hair:light-dark(#aea38b,#4a4436);--tint:light-dark(#cfc6ae,#2a271f);--dot:light-dark(#4f6b3a,#9cb87f);--amber:#c8902e;--mast:"Cinzel Decorative","Trajan Pro",Georgia,serif;--head:"Cinzel","Trajan Pro",Georgia,serif;--body:"IM Fell English",Georgia,serif;--deck:"IM Fell English",Georgia,serif}
+body{background:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--ink) 6%,transparent) 0 2px,transparent 3px) 0 0/37px 41px,radial-gradient(circle at 70% 60%,color-mix(in srgb,var(--ink) 5%,transparent) 0 1.5px,transparent 2.5px) 0 0/29px 23px,var(--bg)}
+h1{font-weight:900;letter-spacing:.02em;font-size:clamp(34px,7vw,80px);text-shadow:1px 1px 0 color-mix(in srgb,var(--bg) 60%,#fff),-1px -1px 0 color-mix(in srgb,var(--ink) 30%,transparent)}
+h2,h3{letter-spacing:.02em;font-weight:800}
+nav.site{background:#2b2620}
+nav.site a{color:#ecd9a8}
+nav.site a.on{border-bottom-color:var(--amber)}
+.tabs a.on,.teaser a.read,.split .a,.card .rank{background:#4f6b3a;color:#f1e8d2}
+.odds .bar i{background:repeating-linear-gradient(135deg,#4f6b3a 0 3px,transparent 3px 5px)}
+.box{border:3px double var(--rule);outline:1px solid var(--hair);background:color-mix(in srgb,var(--tint) 50%,var(--bg))}
+.card{box-shadow:5px 5px 0 #4f6b3a}
+.team.w{box-shadow:5px 5px 0 var(--amber)}
+.strip{display:block;width:100%;height:26px;margin:6px 0 2px}
+.crest.dino{max-width:none;margin:0 calc(-1*max(16px,3vw));border-bottom:6px double #4a3f30}
+.crest.dino svg{height:clamp(200px,34vw,360px);width:100%}
+.body p:first-child::first-letter{color:#4f6b3a}
+</style></head><body>
+<nav class="site"><a href="#home" data-v="home">Home</a><a href="#paper" data-v="paper">The Newspaper</a></nav>
+<main id="app" class="paper"></main>
+<!-- SITE DATA: one object per weekly edition in "editions", oldest first. Add a week by appending an object of the same shape. -->
+<script type="application/json" id="site-data">{"theme": "dino", "name": "The Dino Daily", "league": "Dynasty Dinos", "paper": "Daily", "initials": "DD", "editions": [{"countdown": "Two weeks to the playoffs", "around": "Around the League", "score": ["Chapel Bill", "156.30", "Thrifty", "128.60", "Seven straight for the team that started 0-4."], "lead": {"h": "Chapel Bill makes it seven straight, topples first-place Thrifty", "deck": "Prescott's 35.9 leads a 156-point day for the team that started 0-4", "body": ["Chapel Bill opened the season 0-4 and hasn't lost since. This week's victim was the league leader, 156.30 to 128.60. Dak Prescott scored 35.9, the best single game in the league, and Chuba Hubbard added 26.0.", "Thrifty got 27.8 from Jahmyr Gibbs but left Ladd McConkey's 20.7 on the bench. Even so, Thrifty (8-3) still leads the league in points by a mile and holds a 99% chance at a bye. Chapel Bill (7-4) has all but punched its playoff ticket."]}, "second": {"h": "Puka Nacokea pulls even for first", "deck": "A balanced lineup routs 7 Kittle Johnstons by 40.78, the week's biggest margin", "body": ["Puka Nacokea ❄️ needed no superstar: six starters scored between 16.9 and 19.2 in a 140.90 to 100.12 win, with Ted Hurst III's 22.6 left on the bench. At 8-3, Puka Nacokea is tied with Thrifty atop the standings, second on points.", "George Kittle led 7 Kittle Johnstons with 18.4, but the loss drops them to 4-7 and a 12% playoff chance."]}, "briefs": [["Church of St. Brown posts the week's high", "A 158.60 to 142.16 win over Josh Allen & Assault, led by CeeDee Lamb (30.2) and Javonte Williams (24.1). Josh Allen & Assault posted the third-best score of the week and lost anyway."], ["Jgentry21 edges Mrs. Dart's Biggest Fan by 4.42", "Ashton Jeanty's 27.9 carried the day despite a starter who scored zero. The week's closest game moves Jgentry21 to 6-5 and into the fifth seed."], ["Dont want 2 play anymore plays anyway, and wins", "Patrick Mahomes (23.96) and DJ Moore (23.1) beat The Fantastic 44, 114.76 to 91.88. At 2-9, The Fantastic 44 are officially out of the playoff race."]], "pic": "Six teams get in and the top two seeds earn byes. With two weeks left, five teams are chasing the last two spots.", "bracket": ["Thrifty, Puka Nacokea", "Chapel Bill vs Josh Allen & Assault", "Church of St. Brown vs Jgentry21"], "odds": [["Thrifty", "99+", "99+"], ["Puka Nacokea", "99+", 92], ["Chapel Bill", "99+", 8], ["Church of St. Brown", "99+", 1], ["Josh Allen & Assault", 86, null], ["Jgentry21", 53, null], ["Mrs. Dart's Biggest Fan", 46, null], ["7 Kittle Johnstons", 12, null], ["Dont want 2 play anymore", 3, null], ["The Fantastic 44", "out", null]], "games": [["Puka Nacokea", "Chapel Bill", 59, "The hottest team against a co-leader, with a bye on the line."], ["Josh Allen & Assault", "Mrs. Dart's Biggest Fan", 64, "A showdown for the sixth seed."], ["Church of St. Brown", "Jgentry21", 77, "Jgentry21 needs an upset to keep its seed, with Thrifty up next."]], "week": 11, "date": "Tuesday, November 24, 2026", "stars": [["Dak Prescott", "QB", "DAL", "Chapel Bill", 35.9], ["Jonah Coleman", "RB", "DEN", "The Fantastic 44", 34.9], ["CeeDee Lamb", "WR", "DAL", "Church of St. Brown", 30.2], ["Ashton Jeanty", "RB", "LV", "Jgentry21", 27.9]]}, {"week": 12, "date": "Thursday, December 3, 2026", "countdown": "Final week of the regular season", "around": "Around the League", "score": ["Chapel Bill", "172.64", "Puka Nacokea", "117.94", "Eight straight, and a share of second place."], "lead": {"h": "Chapel Bill makes it eight straight, catches Puka Nacokea", "deck": "Chuba Hubbard's 44.0 leads a 172.64 rout as the team that started 0-4 pulls even for second", "body": ["Chapel Bill beat Puka Nacokea 172.64 to 117.94, the eighth win in a row. Chuba Hubbard scored 44.0, Dak Prescott 23.54 and James Cook III 19.5. Even the bench was hot: the Steelers defense scored 32.0 there.", "Both teams are now 8-4. Puka Nacokea keeps the second seed on points, about 62 ahead, so Chapel Bill most likely needs a win and a Puka Nacokea loss on Sunday to steal the last bye."]}, "second": {"h": "Thrifty locks up the top seed", "deck": "Jahmyr Gibbs scores 48.2 as Thrifty outlasts a 160-point effort from Dont want 2 play anymore", "body": ["Thrifty beat Dont want 2 play anymore 171.92 to 160.10. Jahmyr Gibbs scored 48.2, the best individual game of the week, and Jaxon Smith-Njigba added 26.8.", "At 9-3 with by far the most points in the league, Thrifty has clinched the top seed and a bye, assuming ties are broken by points. Dont want 2 play anymore (4-8) scored 160.10 and still lost; Jonathan Taylor had 32.9 for them."]}, "briefs": [["Church of St. Brown posts the week's high", "175.86 against Jgentry21's 110.02, behind Javonte Williams (33.3) and Bucky Irving (29.7). Church of St. Brown (7-5) is in the playoffs. Jgentry21 left Rhamondre Stevenson's 42.0 on the bench."], ["Mrs. Dart's Biggest Fan wins by 2.10", "DeVonta Smith's 43.0 edged Josh Allen & Assault 136.22 to 134.12. Josh Allen & Assault had Malachi Fields (24.0) and Emeka Egbuka (20.4) on the bench and fall to 5-7."], ["7 Kittle Johnstons stay alive", "A 129.82 to 103.76 win over The Fantastic 44, led by Cam Ward's 22.42, sets up a winner-take-all game with Josh Allen & Assault."]], "pic": "Six teams get in and the top two seeds earn byes. One week remains. Four teams are in, and four are fighting for the last two spots.", "bracket": ["Thrifty, Puka Nacokea", "Chapel Bill vs Jgentry21", "Church of St. Brown vs Mrs. Dart's Biggest Fan"], "odds": [["Thrifty", "99+", "99+"], ["Puka Nacokea", "99+", 71], ["Chapel Bill", "99+", 22], ["Church of St. Brown", "99+", 8], ["Mrs. Dart's Biggest Fan", 96, null], ["Josh Allen & Assault", 64, null], ["7 Kittle Johnstons", 30, null], ["Jgentry21", 10, null], ["Dont want 2 play anymore", "out", null], ["The Fantastic 44", "out", null]], "games": [["Josh Allen & Assault", "7 Kittle Johnstons", 67, "Win and you're very likely in. Lose and you're out."], ["Chapel Bill", "Mrs. Dart's Biggest Fan", 66, "Chapel Bill is playing for a bye; a win would lock Mrs. Dart's Biggest Fan into the playoffs."], ["Puka Nacokea", "Dont want 2 play anymore", 68, "A win all but locks up the second bye for Puka Nacokea."]], "stars": [["Jahmyr Gibbs", "RB", "DET", "Thrifty", 48.2], ["Chuba Hubbard", "RB", "CAR", "Chapel Bill", 44.0], ["DeVonta Smith", "WR", "PHI", "Mrs. Dart's Biggest Fan", 43.0], ["Javonte Williams", "RB", "DAL", "Church of St. Brown", 33.3]]}]}</script>
+<script>{
+const D=JSON.parse(document.getElementById('site-data').textContent);
+const app=document.getElementById('app');
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const eds=D.editions;
+const latest=eds[eds.length-1];
+const pct=v=>v==='99+'?['99%+',100]:v==='<1'?['&lt;1%',0.6]:v==='out'?['Out',0]:[e(v)+'%',Math.max(0,Math.min(100,Number(v)||0))];
+const ear=`<div class="ear"><b>2026 season</b>Weekly edition</div>`;
+const ear2=`<div class="ear r"><b>Price</b>One waiver claim</div>`;
+const heroBeach=()=>{
+  let waves='';for(let r=0;r<5;r++){const y=230+r*16;let d=`M0 ${y}`;for(let x=0;x<=600;x+=40)d+=` q10 -6 20 0 t20 0`;waves+=`<path d="${d} V320 H0Z" fill="${['#20b3b5','#159fa6','#0f8a96','#0b7685','#086373'][r]}"/>`;}
+  const palm=(x,h,s,flip)=>{const tx=x+(flip?-28:28)*s,ty=262-h;let fr='';for(let i=0;i<7;i++){const a=-160+i*24;fr+=`<ellipse cx="${tx}" cy="${ty}" rx="${46*s}" ry="${9*s}" transform="rotate(${a} ${tx} ${ty}) translate(${38*s} 0)" fill="#0b3440"/>`;}
+    return `<path d="M${x} 262 Q${x+(flip?-6:6)} ${262-h*0.55} ${tx} ${ty}" stroke="#0b3440" stroke-width="${9*s}" fill="none" stroke-linecap="round"/>${fr}<circle cx="${tx}" cy="${ty+6*s}" r="${5*s}" fill="#0b3440"/><circle cx="${tx+7*s}" cy="${ty+9*s}" r="${5*s}" fill="#0b3440"/>`;};
+  let stripes='';for(let i=0;i<5;i++)stripes+=`<rect x="200" y="${150+i*14}" width="200" height="${3+i*1.6}" fill="#ffb347"/>`;
+  return `<div class="crest beach" role="img" aria-label="Sunset over the island"><svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5e62"/><stop offset=".55" stop-color="#ff9a5a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient><clipPath id="sun"><circle cx="300" cy="190" r="92"/></clipPath></defs>
+<rect width="600" height="320" fill="url(#sky)"/>
+<circle cx="300" cy="190" r="92" fill="#ffe27a"/><g clip-path="url(#sun)">${stripes}</g>
+<g fill="#ffffff" opacity=".55"><ellipse cx="110" cy="70" rx="46" ry="9"/><ellipse cx="140" cy="60" rx="30" ry="9"/><ellipse cx="480" cy="92" rx="54" ry="8"/></g>
+<path d="M455 60 q8 -6 16 0 q8 -6 16 0" stroke="#0b3440" stroke-width="3" fill="none"/><path d="M505 78 q6 -5 12 0 q6 -5 12 0" stroke="#0b3440" stroke-width="3" fill="none"/>
+${waves}
+<ellipse cx="140" cy="276" rx="150" ry="30" fill="#f2c57c"/><ellipse cx="520" cy="284" rx="120" ry="22" fill="#f2c57c"/>
+${palm(110,150,1,false)}${palm(170,110,.8,true)}${palm(530,130,.9,true)}
+<path d="M430 236 q20 -26 34 0 z" fill="#ffffff"/><path d="M447 236 v-36 l18 26z" fill="#ff6b4a"/>
+</svg></div>`;};
+const stripBeach=()=>`<svg class="strip" viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 ${Array.from({length:20},()=> 'q7.5 -10 15 0 t15 0').join(' ')} V22 H0Z" fill="var(--sea)"/><path d="M0 16 ${Array.from({length:20},()=> 'q7.5 -8 15 0 t15 0').join(' ')}" fill="none" stroke="var(--sun)" stroke-width="2"/></svg>`;
+const heroDino=()=>{
+  let ferns='';const fern=(x,h,flip)=>{let s=`<path d="M${x} 284 Q${x+(flip?-20:20)} ${284-h*0.6} ${x+(flip?-34:34)} ${284-h}" stroke="#2e3b22" stroke-width="3" fill="none"/>`;for(let i=1;i<9;i++){const t=i/9,px=x+(flip?-34:34)*t*t+(flip?-20:20)*t*(1-t)*1.2,py=284-h*t;s+=`<ellipse cx="${px-8}" cy="${py+2}" rx="10" ry="3.5" transform="rotate(-30 ${px-8} ${py+2})" fill="#2e3b22"/><ellipse cx="${px+8}" cy="${py+2}" rx="10" ry="3.5" transform="rotate(30 ${px+8} ${py+2})" fill="#2e3b22"/>`;}return s;};
+  ferns=fern(40,90,false)+fern(70,64,true)+fern(560,96,true)+fern(530,70,false)+fern(340,50,false);
+  return `<div class="crest dino" role="img" aria-label="A sauropod and a T-rex under a smoking volcano"><svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8902e"/><stop offset="1" stop-color="#ecd9a8"/></linearGradient></defs>
+<rect width="600" height="320" fill="url(#dsky)"/>
+<circle cx="530" cy="78" r="40" fill="#f4e3b5" opacity=".9"/>
+<g fill="#6b5a44" opacity=".45"><circle cx="378" cy="94" r="20"/><circle cx="396" cy="70" r="17"/><circle cx="418" cy="50" r="13"/></g>
+<g transform="translate(60 0)"><path d="M170 284 L282 118 L320 112 L352 120 L470 284Z" fill="#7d6a52" opacity=".7"/><path d="M282 118 L300 140 L318 126 L338 146 L352 120 L320 112Z" fill="#b5532a"/></g>
+<path d="M420 58 L446 70 L472 46 L466 70 L496 72 L468 80 L452 94 L446 78Z" fill="#25211a" transform="translate(-320 -8)"/>
+<rect x="0" y="282" width="600" height="38" fill="#4a3f30"/>
+<g fill="#25211a">
+<ellipse cx="200" cy="222" rx="72" ry="38"/><path d="M240 206 Q272 150 272 92 Q272 70 292 66 L316 70 Q322 80 308 86 L292 86 Q288 146 266 222Z"/><path d="M135 214 Q70 226 14 262 Q80 246 142 238Z"/>
+<rect x="150" y="236" width="18" height="48" rx="4"/><rect x="176" y="240" width="18" height="44" rx="4"/><rect x="222" y="236" width="18" height="48" rx="4"/><rect x="246" y="240" width="18" height="44" rx="4"/>
+<ellipse cx="452" cy="206" rx="50" ry="30" transform="rotate(-18 452 206)"/><path d="M486 176 L548 160 Q564 168 558 186 L530 192 L540 202 L500 208Z"/><path d="M412 214 Q362 236 330 262 Q378 244 424 232Z"/>
+<ellipse cx="456" cy="232" rx="18" ry="26"/><path d="M450 248 L440 284 L466 286 L462 278 L454 278 L462 252Z"/><path d="M432 240 L424 284 L448 286 L444 278 L438 278 L444 246Z" opacity=".85"/>
+<path d="M494 206 l14 8 -3 4 -13 -7z"/>
+</g><circle cx="540" cy="172" r="3" fill="#ecd9a8"/><circle cx="306" cy="74" r="2.5" fill="#ecd9a8"/>
+${ferns}
+</svg></div>`;};
+const foot=x=>`<g transform="translate(${x} 0)"><ellipse cx="0" cy="14" rx="5" ry="6"/><ellipse cx="-6" cy="4" rx="2.2" ry="5" transform="rotate(-25 -6 4)"/><ellipse cx="0" cy="2" rx="2.2" ry="5.5"/><ellipse cx="6" cy="4" rx="2.2" ry="5" transform="rotate(25 6 4)"/></g>`;
+const stripDino=()=>`<svg class="strip" viewBox="0 0 600 26" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="var(--ink)" opacity=".75">${Array.from({length:14},(_, i)=>`<g transform="translate(0 ${i%2?2:8}) rotate(90 ${24+i*42} 10)">${foot(24+i*42)}</g>`).join('')}</g></svg>`;
+
+const crestClassic=()=>{
+  let rays='';
+  for(let i=0;i<36;i++){const a=i*10*Math.PI/180,b=(i*10+4)*Math.PI/180;rays+=`<path d="M300 190 L${300+420*Math.cos(a)} ${190+420*Math.sin(a)} L${300+420*Math.cos(b)} ${190+420*Math.sin(b)}Z"/>`;}
+  let laurel='';
+  for(let i=0;i<10;i++){const ang=(145+i*8)*Math.PI/180,r=150,cx=300+r*Math.cos(ang),cy=180+r*Math.sin(ang),rot=(145+i*8)-90,mx=600-cx;
+    laurel+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="16" ry="6.5" transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})"/><ellipse cx="${mx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="16" ry="6.5" transform="rotate(${-rot} ${mx.toFixed(1)} ${cy.toFixed(1)})"/>`;}
+  return `<div class="crest" role="img" aria-label="${e(D.league)} crest"><svg viewBox="0 0 600 380">
+<defs><clipPath id="cc"><rect x="0" y="0" width="600" height="340"/></clipPath><pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="var(--ink)"/></pattern></defs>
+<g clip-path="url(#cc)" opacity=".13" fill="var(--ink)"><g class="rays">${rays}</g></g>
+<g fill="var(--ink)" opacity=".85">${laurel}</g>
+<path d="M300 40 L410 70 Q412 200 300 300 Q188 200 190 70 Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+<path d="M300 58 L394 83 Q394 192 300 280 Q206 192 206 83 Z" fill="url(#ht)" opacity=".35"/>
+<path d="M300 58 L394 83 Q394 192 300 280 Q206 192 206 83 Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="300" y="196" text-anchor="middle" style="font-family:var(--mast)" font-size="104" fill="var(--ink)">${e(D.initials)}</text>
+<path d="M300 104 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="var(--ink)"/>
+<path d="M90 300 L150 286 L150 338 L90 352 L108 326 Z M510 300 L450 286 L450 338 L510 352 L492 326 Z" fill="var(--ink)"/>
+<path d="M140 280 Q300 312 460 280 L460 334 Q300 366 140 334 Z" fill="var(--ink)"/>
+<text x="300" y="329" text-anchor="middle" style="font-family:var(--head)" font-weight="900" font-size="26" letter-spacing="1" fill="var(--bg)">${e(D.league.toUpperCase())}</text>
+</svg></div>`;};
+const crest=()=>D.theme==='beach'?heroBeach():D.theme==='dino'?heroDino():crestClassic();
+const strip=()=>D.theme==='beach'?stripBeach():D.theme==='dino'?stripDino():'';
+const helmet=(team,seed)=>`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<ellipse cx="100" cy="138" rx="70" ry="7" fill="var(--ink)" opacity=".25"/>
+<path d="M44 96 Q40 34 104 28 Q160 26 166 84 L168 104 Q140 112 120 108 L112 128 L66 128 Q48 120 44 96Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>
+<path d="M98 30 Q96 70 104 108" fill="none" stroke="var(--ink)" stroke-width="7"/>
+<path d="M150 88 L188 88 M150 100 L190 104 M158 82 L176 118 L150 118" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="78" cy="88" r="9" fill="var(--ink)"/>
+<text x="124" y="74" text-anchor="middle" style="font-family:var(--head)" font-weight="900" font-size="26" fill="var(--ink)">${e(team)}</text></svg>`;
+const masthead=(sub)=>`<header><div class="top">${ear}<h1>${e(D.name)}</h1>${ear2}</div>${strip()}${sub||''}</header>`;
+const tabs=cur=>`<nav class="tabs" aria-label="Weekly editions"><span class="lbl">Editions</span>${eds.map(x=>`<a href="#week-${e(x.week)}"${x===cur?' class="on" aria-current="page"':''}>Week ${e(x.week)}</a>`).join('')}</nav>`;
+const home=()=>{
+  const x=latest;
+  app.innerHTML=`${crest()}<div class="hometitle"><h1>${e(D.name)}</h1><p>The official paper of the ${e(D.league)} · Week ${e(x.week)} edition out now</p></div>
+<div class="teaser"><div class="main"><h2>${e(x.lead.h)}</h2><p class="deck">${e(x.lead.deck)}</p><a class="read" href="#week-${e(x.week)}">Read the Week ${e(x.week)} paper</a></div>
+<div><h3>Also inside</h3><ul class="briefs"><li><b>${e(x.second.h)}</b>${e(x.second.deck)}</li>${x.briefs.slice(0,2).map(b=>`<li><b>${e(b[0])}</b></li>`).join('')}</ul></div></div>
+<h2 class="section-h">Stars of Week ${e(x.week)}</h2><p class="deck">The four biggest scores in a starting lineup this week</p>
+<div class="stars">${x.stars.map((s,i)=>`<article class="card"><div class="pic">${helmet(s[2],i)}<span class="rank">No. ${i+1}</span></div><div class="info"><div class="nm">${e(s[0])}</div><div class="meta">${e(s[1])} · ${e(s[2])}</div><div class="pts">${e(Number(s[4]).toFixed(1))}<small>pts</small></div><div class="for">Started for ${e(s[3])}</div></div></article>`).join('')}</div>
+<h2 class="section-h">Back Issues</h2><ul class="archive">${eds.slice().reverse().map(y=>`<li><a href="#week-${e(y.week)}">Week ${e(y.week)} · ${e(y.date)}</a></li>`).join('')}</ul>
+<p class="note foot">Scores from Sleeper. Star helmets are drawings, not team logos.</p>`;};
+const paper=x=>{
+  const s=x.score;
+  app.innerHTML=`${masthead(tabs(x))}<div class="dateline"><span>${e(D.league)} · Week ${e(x.week)} edition</span><span>${e(x.date)}</span><span>${e(x.countdown)}</span></div>
+<div class="grid"><article class="lead"><h2>${e(x.lead.h)}</h2><p class="deck">${e(x.lead.deck)}</p>
+<figure class="photo"><div class="half"><div class="team w"><div class="n">${e(s[1])}</div><div class="t">${e(s[0])}</div></div><div class="vs">vs</div><div class="team"><div class="n">${e(s[3])}</div><div class="t">${e(s[2])}</div></div></div><figcaption>${e(s[4])}</figcaption></figure>
+<div class="body">${x.lead.body.map(p=>`<p>${e(p)}</p>`).join('')}</div></article>
+<aside class="side"><div class="box"><h3>The Playoff Picture</h3><p>${e(x.pic)}</p>
+<div class="bracket"><div><span>Byes</span><span>${e(x.bracket[0])}</span></div><div><span>Round 1</span><span>${e(x.bracket[1])}</span></div><div><span>Round 1</span><span>${e(x.bracket[2])}</span></div></div>
+<p class="key">${e(D.paper)} projections: chance to make the playoffs, and to earn a bye</p>
+<ul class="odds">${x.odds.map(o=>{const p=pct(o[1]);return `<li><span class="nm">${e(o[0])}</span><span class="pc">${p[0]}</span><span class="bar"><i style="width:${p[1]}%"></i></span>${o[2]!=null?`<span class="by">Bye: ${pct(o[2])[0]}</span>`:''}</li>`}).join('')}</ul></div>
+<div class="box"><h3>Week ${e(x.week+1)}: Games to Watch</h3><ul class="games">${x.games.map(g=>{const a=Math.max(0,Math.min(100,Number(g[2])||0));return `<li><div class="h">${e(g[0])} vs ${e(g[1])}</div><p class="why">${e(g[3])}</p><div class="split" role="img" aria-label="${e(g[0])} ${a}%, ${e(g[1])} ${100-a}%"><span class="a" style="width:${a}%">${e(g[0])} ${a}%</span><span class="b">${100-a}% ${e(g[1])}</span></div></li>`}).join('')}</ul></div></aside>
+<div class="row2"><article><h2 class="m">${e(x.second.h)}</h2><p class="deck">${e(x.second.deck)}</p>${x.second.body.map(p=>`<p>${e(p)}</p>`).join('')}</article>
+<section><h3>${e(x.around)}</h3><ul class="briefs">${x.briefs.map(b=>`<li><b>${e(b[0])}</b>${e(b[1])}</li>`).join('')}</ul></section></div></div>
+<footer class="foot">Projections come from 40,000 simulated finishes based on each team's season scoring average, with ties broken by points for. Scores from Sleeper, final as of Tuesday morning.</footer>`;};
+const navs=[...document.querySelectorAll('nav.site a')];
+const route=()=>{
+  const h=location.hash.slice(1);
+  let v='home';
+  if(h==='paper'){v='paper';paper(latest);}
+  else if(/^week-\d+$/.test(h)){v='paper';paper(eds.find(x=>'week-'+x.week===h)||latest);}
+  else home();
+  navs.forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+};
+addEventListener('hashchange',()=>{route();scrollTo(0,0);});
+route();
+}
+</script></body></html>
